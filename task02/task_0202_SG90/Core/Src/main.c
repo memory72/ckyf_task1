@@ -99,12 +99,12 @@ HAL_TIM_PWM_Start(&htim2, TIM_CHANNEL_1);
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
-		 for (int i = 500; i <= 2550; i += 10) {
+	  for (int i = 500; i <= 2500 ; i += 10){
         __HAL_TIM_SET_COMPARE(&htim2, TIM_CHANNEL_1, i);
         HAL_Delay(10);
     }
-    for (int i = 2550; i >= 500; i -= 10) {
-        __HAL_TIM_SET_COMPARE(&htim2, TIM_CHANNEL_1, i);
+    for (int i = 2500; i >= 500; i -= 10){
+        __HAL_TIM_SET_COMPARE(&htim2, TIM_CHANNEL_1, i); 
         HAL_Delay(10);
     }
   }

@@ -110,7 +110,7 @@ int main(void)
 		if (mod == 2){
 			if (lightgap_time == 100){
 				HAL_GPIO_TogglePin(GPIOA,GPIO_PIN_0);
-				lightgap_time = 0;
+				lightgap_time = 0;//5hz频闪
 			}
 		}
   }
@@ -162,7 +162,7 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim){
 		if (HAL_GPIO_ReadPin(GPIOA,GPIO_PIN_1) == GPIO_PIN_RESET){
 			check_cnt ++;
 			if (check_cnt >= 20){
-				continue_time ++;
+				continue_time ++;//消抖之后计算持续时间
 			}
 		} else {
 			if (check_cnt >= 20){
@@ -172,14 +172,14 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim){
 					continue_time = 0;
 				} else {
 					if (mod == 2){
-						mod = 0;
+						mod = 0;//想做再次长按退出频闪
 					} else {
 						mod = 2;
 					}
 					continue_time = 0;
 				}
 			} else if (mod == 2){
-				lightgap_time ++;
+				lightgap_time ++;//算频闪间隔
 			}
 		}
 	}
